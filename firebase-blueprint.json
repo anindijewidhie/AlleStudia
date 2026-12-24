@@ -1,0 +1,414 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile and inclusive accessibility preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Student display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified account email address."
+        },
+        "accessibilityPrefs": {
+          "type": "object",
+          "description": "Inclusive reading, contrast, motion, dark mode, and flexible pacing preferences."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "accessibilityPrefs", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment in an AlleStudia Education Type, Transition Program, or Degree Program.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner student UID."
+        },
+        "programCategory": {
+          "type": "string",
+          "enum": ["education_type", "transition", "degree"],
+          "description": "Category of AlleStudia study track."
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the selected Education Type, Transition, or Degree program."
+        },
+        "gradeOrYear": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Current grade or degree year label."
+        },
+        "studyMethod": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Selected pedagogical method."
+        },
+        "curriculumScope": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240,
+          "description": "Selected curriculum framework or multi-curriculum combination string (existing and historical curricula)."
+        },
+        "termSystem": {
+          "type": "string",
+          "enum": ["2_six_month", "3_four_month", "4_three_month"],
+          "description": "Selected academic year term structure: 2 six-month, 3 four-month, or 4 three-month terms."
+        },
+        "weeklyHoursGoal": {
+          "type": "number",
+          "description": "Flexible weekly study target in hours (1-80)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed"],
+          "description": "Enrollment lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "programCategory", "programId", "gradeOrYear", "studyMethod", "curriculumScope", "termSystem", "weeklyHoursGoal", "status", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Mastery and completion record for an individual subject lesson.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "masteryScore": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "programId", "subjectId", "lessonId", "completed", "masteryScore", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Personal study notebook entry and flexible study schedule block.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "studyBlockLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "subjectId", "title", "content", "studyBlockLabel", "createdAt", "updatedAt"]
+    },
+    "ProviderApplication": {
+      "title": "ProviderApplication",
+      "description": "Learning material provider profile (equivalent to teachers and tutors). Requires high school certificate scan; optional university certificate unlocks higher monthly pay. Monthly payments adjust every few years for inflation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "roleEquivalent": {
+          "type": "string",
+          "enum": ["teacher_tutor"]
+        },
+        "payTier": {
+          "type": "string",
+          "enum": ["high_school", "university_graduate"]
+        },
+        "monthlyPayUsd": {
+          "type": "number",
+          "description": "Base monthly compensation: 2000 USD for high school graduate providers, 2500 USD for university graduate providers (before periodic inflation raises)."
+        },
+        "inflationCycleYears": {
+          "type": "number",
+          "description": "Periodic inflation-adjustment review cycle in years (typically 3 years)."
+        },
+        "ageConfirmed18Plus": {
+          "type": "boolean"
+        },
+        "highSchoolCompleted": {
+          "type": "boolean"
+        },
+        "certificateTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "certificateIssuer": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "certificateYear": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "certificateFileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "certificateSummary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200
+        },
+        "hasUniversityDegree": {
+          "type": "boolean"
+        },
+        "universityCertificateTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "universityCertificateIssuer": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "universityCertificateYear": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "universityCertificateFileName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "universityCertificateSummary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "specialties": {
+          "type": "array",
+          "description": "Up to 8 teaching subject or curriculum specialties."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "verified"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "fullName", "roleEquivalent", "payTier", "monthlyPayUsd", "inflationCycleYears", "ageConfirmed18Plus", "highSchoolCompleted", "certificateTitle", "certificateIssuer", "certificateYear", "certificateFileName", "certificateSummary", "hasUniversityDegree", "universityCertificateTitle", "universityCertificateIssuer", "universityCertificateYear", "universityCertificateFileName", "universityCertificateSummary", "specialties", "status", "createdAt", "updatedAt"]
+    },
+    "LearningMaterial": {
+      "title": "LearningMaterial",
+      "description": "User-generated learning material from scanned print, PDF upload, video, or AI generation supporting all learning styles.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["Teacher / Tutor Provider"]
+        },
+        "materialType": {
+          "type": "string",
+          "enum": ["scanned_print", "pdf_upload", "video", "audio", "document_slides", "interactive_media", "other_media", "ai_generated"]
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "stageScope": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "learningStyles": {
+          "type": "array",
+          "description": "1 to 8 accommodated learning styles."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "content": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 8000
+        },
+        "sourceLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional https:// URL for video lessons."
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorId", "authorName", "authorRole", "materialType", "subjectId", "stageScope", "learningStyles", "title", "summary", "content", "sourceLabel", "mediaUrl", "durationMinutes", "isPublished", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents keyed by authenticated user UID."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student study track enrollments scoped to owner userId."
+    },
+    "/lessonProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Subject lesson completion and mastery scores scoped to owner userId."
+    },
+    "/studyNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Student study notebook entries and flexible block labels scoped to owner userId."
+    },
+    "/providerApplications/{userId}": {
+      "schema": { "$ref": "#/entities/ProviderApplication" },
+      "description": "Private provider onboarding & scanned certificate records keyed by owner UID."
+    },
+    "/learningMaterials/{materialId}": {
+      "schema": { "$ref": "#/entities/LearningMaterial" },
+      "description": "User-generated learning materials from scanned print, PDF, video, or AI generation."
+    }
+  }
+}

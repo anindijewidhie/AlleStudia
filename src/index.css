@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-spring-red: #E8341A;
+  --color-spring-red-dark: #C42812;
+  --color-sunflower-yellow: #F5C518;
+  --color-sunflower-deep: #B47E00;
+  --color-leaf-green: #2DB84B;
+  --color-leaf-green-dark: #1E8A36;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FAF9F7;
+    color: #18181B;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark {
+    background-color: #09090B;
+    color: #F4F4F5;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E8341A;
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #F5C518;
+  }
+}
+
+/* Inclusive Accessibility Controls */
+html.a11y-scale-large {
+  font-size: 112.5%;
+}
+
+html.a11y-scale-xlarge {
+  font-size: 125%;
+}
+
+html.a11y-spacing-relaxed body {
+  line-height: 1.8;
+  letter-spacing: 0.015em;
+}
+
+html.a11y-dyslexia-friendly body {
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+  line-height: 1.85;
+}
+
+html.a11y-focus-highlights *:focus-visible {
+  outline: 3px solid #E8341A !important;
+  outline-offset: 3px !important;
+}
+
+html.dark.a11y-focus-highlights *:focus-visible {
+  outline: 3px solid #F5C518 !important;
+  outline-offset: 3px !important;
+}
+
+html.a11y-high-contrast body {
+  background-color: #FFFFFF;
+  color: #09090B;
+}
+
+html.dark.a11y-high-contrast body {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+html.a11y-high-contrast .surface-card {
+  border-color: #18181B !important;
+}
+
+html.dark.a11y-high-contrast .surface-card {
+  border-color: #FAFAFA !important;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

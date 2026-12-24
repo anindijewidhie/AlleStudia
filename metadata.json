@@ -1,0 +1,6 @@
+{
+  "name": "AlleStudia",
+  "description": "Distance study app and website for ages 3 upward across all subjects, curricula, and methods, featuring 9 education types, 5 transition programs, and 1-4 year degree programs. Sister platform to AlleRead and AlleVision under AlleStar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
